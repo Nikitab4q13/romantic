@@ -94,7 +94,6 @@ export default function App() {
           {!forestComplete ? <Quiz
             questions={content.forestQuestions}
             nextLabel={content.ui.nextQuestion}
-            promptLabel={content.ui.answerPrompt}
             wrongLabel={content.ui.wrong}
             needHintLabel={content.ui.needHint}
             encouragement={content.ui.gentleEncouragement}
@@ -120,7 +119,6 @@ export default function App() {
           {!lakeComplete ? <Quiz
             questions={content.lakeQuestions}
             nextLabel={content.ui.nextQuestion}
-            promptLabel={content.ui.answerPrompt}
             wrongLabel={content.ui.wrong}
             needHintLabel={content.ui.needHint}
             encouragement={content.ui.gentleEncouragement}
