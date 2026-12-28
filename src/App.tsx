@@ -81,7 +81,7 @@ export default function App() {
   }
 
   const openedCount = foundIds.size;
-  const finalPhotos = photoMemories.slice(0, Math.min(3, photoMemories.length));
+  const finalPhotos = photoMemories.filter((photo) => foundIds.has(photo.id));
 
   return <div className={`quest-shell quest-shell--${scene}`}>
     <SceneArtwork scene={scene} />
