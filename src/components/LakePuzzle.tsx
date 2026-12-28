@@ -4,29 +4,42 @@ import { content } from '../data/content';
 
 type PuzzleContent = typeof content.interactivePuzzle;
 type Props = { text: PuzzleContent; continueLabel: string; onComplete: () => void };
-
-const sequence = ['west', 'highest', 'east'] as const;
 const stars = [
-  { id: 'west', left: 11, top: 55, size: 18 },
-  { id: 'decoy-a', left: 25, top: 28, size: 13 },
-  { id: 'decoy-b', left: 39, top: 48, size: 16 },
-  { id: 'highest', left: 53, top: 18, size: 19 },
-  { id: 'decoy-c', left: 70, top: 34, size: 12 },
-  { id: 'east', left: 88, top: 54, size: 17 },
-  { id: 'decoy-d', left: 72, top: 72, size: 14 },
+  { id: 'bowl-left-top', x: 25, y: 37, size: 17 },
+  { id: 'bowl-left-bottom', x: 35, y: 57, size: 17 },
+  { id: 'bowl-right-bottom', x: 51, y: 51, size: 18 },
+  { id: 'bowl-right-top', x: 42, y: 32, size: 16 },
+  { id: 'handle-near', x: 65, y: 59, size: 16 },
+  { id: 'handle-middle', x: 78, y: 49, size: 17 },
+  { id: 'handle-end', x: 91, y: 55, size: 18 },
+  { id: 'decoy-a', x: 16, y: 22, size: 13 },
+  { id: 'decoy-b', x: 58, y: 25, size: 12 },
+  { id: 'decoy-c', x: 69, y: 76, size: 14 },
+  { id: 'decoy-d', x: 88, y: 24, size: 12 },
+  { id: 'decoy-e', x: 43, y: 76, size: 13 },
+];
+const sequence = ['bowl-left-top', 'bowl-left-bottom', 'bowl-right-bottom', 'bowl-right-top', 'handle-near', 'handle-middle', 'handle-end'];
+const points: Record<string, [number, number]> = Object.fromEntries(stars.map((star) => [star.id, [star.x, star.y]]));
+const segments = [
+  ['bowl-left-top', 'bowl-left-bottom'],
+  ['bowl-left-bottom', 'bowl-right-bottom'],
+  ['bowl-right-bottom', 'bowl-right-top'],
+  ['bowl-right-top', 'bowl-left-top'],
+  ['bowl-right-bottom', 'handle-near'],
+  ['handle-near', 'handle-middle'],
+  ['handle-middle', 'handle-end'],
 ];
 
 export default function LakePuzzle({ text, continueLabel, onComplete }: Props) {
   const [step, setStep] = useState(0);
   const [wrongPick, setWrongPick] = useState(false);
+  const [hintVisible, setHintVisible] = useState(false);
   const complete = step === sequence.length;
+  const connectedSegments = step < 4 ? Math.max(0, step - 1) : step;
 
   function chooseStar(id: string) {
     if (complete) return;
-    if (id !== sequence[step]) {
-      setWrongPick(true);
-      return;
-    }
+    if (id !== sequence[step]) { setWrongPick(true); return; }
     setWrongPick(false);
     setStep((current) => current + 1);
   }
@@ -35,28 +48,31 @@ export default function LakePuzzle({ text, continueLabel, onComplete }: Props) {
     <p className="eyebrow">{content.ui.puzzleEyebrow}</p>
     <h3>{text.title}</h3>
     <p>{text.instruction}</p>
-    <p className="puzzle-clue">{complete ? text.success : text.steps[step]}</p>
+    <button className="text-button puzzle-hint-button" type="button" aria-expanded={hintVisible} onClick={() => setHintVisible((value) => !value)}>
+      {hintVisible ? 'Скрыть подсказку' : 'Подсказка'}
+    </button>
+    {hintVisible && <p className="puzzle-hint" role="status">{text.hint}</p>}
     <p className="puzzle-progress">{text.progress.replace('{found}', String(step))}</p>
     {wrongPick && !complete && <p className="puzzle-feedback" role="status">{text.wrong}</p>}
-    <div className={`puzzle-shore${complete ? ' puzzle-shore--found' : ''}`}>
-      <span className="puzzle-reed puzzle-reed--left" />
-      <span className="puzzle-reed puzzle-reed--right" />
+    <div className={'puzzle-shore' + (complete ? ' puzzle-shore--found' : '')}>
+      <svg className="puzzle-constellation-lines" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', zIndex: 2, pointerEvents: 'none' }} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        {segments.slice(0, connectedSegments).map(([from, to], index) => {
+          const [x1, y1] = points[from];
+          const [x2, y2] = points[to];
+          return <line key={index} x1={x1} y1={y1} x2={x2} y2={y2} stroke="rgba(245, 220, 160, .78)" strokeWidth=".7" vectorEffect="non-scaling-stroke" />;
+        })}
+      </svg>
+      <span className="puzzle-reed puzzle-reed--left" /><span className="puzzle-reed puzzle-reed--right" />
       {stars.map((star, index) => {
-        const found = sequence.slice(0, step).includes(star.id as typeof sequence[number]);
-        return <button
-          key={star.id}
-          type="button"
-          className={`puzzle-star-button${found ? ' is-found' : ''}`}
-          style={{ left: `${star.left}%`, top: `${star.top}%` }}
-          onClick={() => chooseStar(star.id)}
-          aria-label={text.starLabel.replace('{number}', String(index + 1)) + (found ? ' — найдено' : '')}
-          disabled={complete}
-        >
+        const found = sequence.slice(0, step).includes(star.id);
+        return <button key={star.id} type="button" className={'puzzle-star-button' + (found ? ' is-found' : '')}
+          style={{ left: star.x + '%', top: star.y + '%' }} onClick={() => chooseStar(star.id)}
+          aria-label={text.starLabel.replace('{number}', String(index + 1)) + (found ? ' — найдено' : '')} disabled={complete}>
           <Star size={star.size} aria-hidden="true" />
         </button>;
       })}
       {complete && <span className="puzzle-key-reveal" aria-hidden="true"><span className="puzzle-key-glow" /><KeyRound size={32} strokeWidth={1.6} /></span>}
     </div>
-    {complete && <div className="puzzle-success"><button className="storybook-button" onClick={onComplete}>{continueLabel}<span aria-hidden="true">↗</span></button></div>}
+    {complete && <div className="puzzle-success"><p>{text.success}</p><button className="storybook-button" onClick={onComplete}>{continueLabel}<span aria-hidden="true">↗</span></button></div>}
   </section>;
 }
