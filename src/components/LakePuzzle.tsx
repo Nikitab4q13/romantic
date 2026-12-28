@@ -18,16 +18,16 @@ const stars = [
   { id: 'decoy-d', x: 88, y: 24, size: 12 },
   { id: 'decoy-e', x: 43, y: 76, size: 13 },
 ];
-const sequence = ['bowl-left-top', 'bowl-left-bottom', 'bowl-right-bottom', 'bowl-right-top', 'handle-near', 'handle-middle', 'handle-end'];
+const sequence = ['handle-end', 'handle-middle', 'handle-near', 'bowl-left-top', 'bowl-right-top', 'bowl-right-bottom', 'bowl-left-bottom'];
 const points: Record<string, [number, number]> = Object.fromEntries(stars.map((star) => [star.id, [star.x, star.y]]));
 const segments = [
-  ['bowl-left-top', 'bowl-left-bottom'],
-  ['bowl-left-bottom', 'bowl-right-bottom'],
-  ['bowl-right-bottom', 'bowl-right-top'],
-  ['bowl-right-top', 'bowl-left-top'],
-  ['bowl-right-bottom', 'handle-near'],
-  ['handle-near', 'handle-middle'],
-  ['handle-middle', 'handle-end'],
+  ['handle-end', 'handle-middle'],
+  ['handle-middle', 'handle-near'],
+  ['handle-near', 'bowl-left-top'],
+  ['bowl-left-top', 'bowl-right-top'],
+  ['bowl-right-top', 'bowl-right-bottom'],
+  ['bowl-right-bottom', 'bowl-left-bottom'],
+  ['bowl-left-bottom', 'bowl-left-top'],
 ];
 
 export default function LakePuzzle({ text, continueLabel, onComplete }: Props) {
@@ -35,7 +35,7 @@ export default function LakePuzzle({ text, continueLabel, onComplete }: Props) {
   const [wrongPick, setWrongPick] = useState(false);
   const [hintVisible, setHintVisible] = useState(false);
   const complete = step === sequence.length;
-  const connectedSegments = step < 4 ? Math.max(0, step - 1) : step;
+  const connectedSegments = complete ? segments.length : Math.max(0, step - 1);
 
   function chooseStar(id: string) {
     if (complete) return;
@@ -65,7 +65,8 @@ export default function LakePuzzle({ text, continueLabel, onComplete }: Props) {
       <span className="puzzle-reed puzzle-reed--left" /><span className="puzzle-reed puzzle-reed--right" />
       {stars.map((star, index) => {
         const found = sequence.slice(0, step).includes(star.id);
-        return <button key={star.id} type="button" className={'puzzle-star-button' + (found ? ' is-found' : '')}
+        const isNext = !complete && sequence[step] === star.id;
+        return <button key={star.id} type="button" className={'puzzle-star-button' + (found ? ' is-found' : '') + (isNext ? ' is-next' : '')}
           style={{ left: star.x + '%', top: star.y + '%' }} onClick={() => chooseStar(star.id)}
           aria-label={text.starLabel.replace('{number}', String(index + 1)) + (found ? ' — найдено' : '')} disabled={complete}>
           <Star size={star.size} aria-hidden="true" />
