@@ -28,7 +28,7 @@ export default function GardenHunt({ photos, foundIds, copy, hintLabel, onOpen }
         return <button
           key={photo.id}
           className={`garden-marker${found ? ' garden-marker--found' : ''}`}
-          style={{ left: `${position.x}%`, top: `${position.y}%`, '--marker-tilt': `${position.tilt}deg` } as CSSProperties}
+          style={{ left: `${position.x}%`, top: `${position.y}%`, '--marker-tilt': `${position.tilt}deg`, '--firefly-delay': `${index * -0.62}s` } as CSSProperties}
           onClick={() => onOpen(photo)}
           aria-label={label}
         >
