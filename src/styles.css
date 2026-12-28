@@ -132,7 +132,7 @@ button:focus-visible { outline: 2px solid #f1d99f; outline-offset: 4px; }
 .firefly-seed { position: relative; display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid rgba(246, 225, 163, .27); border-radius: 50%; color: #f9e3a9; background: radial-gradient(circle, rgba(255, 237, 177, .24), rgba(191, 224, 188, .07) 58%, transparent 69%); box-shadow: 0 0 19px rgba(227, 222, 158, .17); animation: seed-glow 3.4s ease-in-out infinite alternate; }
 .firefly-seed i { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: #f5e1a6; box-shadow: 0 0 12px 4px rgba(241, 227, 167, .6); }
 .firefly-seed b { position: absolute; right: 3px; top: 1px; font-size: 14px; font-weight: 400; }
-.garden-marker:nth-of-type(3n) .firefly-seed { animation-delay: -1.2s; }
+.garden-marker:not(.garden-marker--found) .firefly-seed { animation: seed-glow 3.4s ease-in-out infinite alternate, firefly-drift 5s ease-in-out infinite; animation-delay: var(--firefly-delay, 0s), var(--firefly-delay, 0s); }
 .tiny-polaroid { display: grid; width: 42px; height: 51px; grid-template-rows: 1fr 8px; padding: 4px 4px 2px; border: 1px solid #f2e9d6; border-radius: 2px; background: #e9e3d7; box-shadow: 0 7px 16px rgba(4, 9, 16, .43); transition: transform .2s ease; }
 .garden-marker:hover .tiny-polaroid { transform: scale(1.12); }
 .tiny-polaroid img { width: 100%; height: 100%; object-fit: cover; }
@@ -157,6 +157,7 @@ button:focus-visible { outline: 2px solid #f1d99f; outline-offset: 4px; }
 .puzzle-star-button { position: absolute; z-index: 3; display: grid; width: 44px; height: 44px; place-items: center; transform: translate(-50%, -50%); border: 1px solid rgba(211, 222, 240, .22); border-radius: 50%; color: #d3def0; background: rgba(20, 33, 48, .24); filter: drop-shadow(0 0 7px rgba(165, 189, 227, .72)); cursor: pointer; transition: transform .2s ease, color .2s ease, background .2s ease, border-color .2s ease; }
 .puzzle-star-button:hover:not(:disabled), .puzzle-star-button:focus-visible { transform: translate(-50%, -50%) scale(1.18); border-color: rgba(250, 221, 160, .65); color: #fff0bc; outline: 2px solid rgba(250, 221, 160, .68); outline-offset: 3px; }
 .puzzle-star-button.is-found { border-color: rgba(250, 221, 160, .58); color: #fff0bc; background: rgba(205, 179, 112, .2); box-shadow: 0 0 18px rgba(249, 222, 153, .38); }
+.puzzle-star-button.is-next { border-color: rgba(250, 221, 160, .72); color: #fff0bc; animation: puzzle-next-glow 1.8s ease-in-out infinite; }
 .puzzle-star-button:disabled { cursor: default; }
 .puzzle-reed { position: absolute; z-index: 2; bottom: 0; width: 2px; height: 82px; border-radius: 50%; background: #83b9a2; transform-origin: bottom; }
 .puzzle-reed::before, .puzzle-reed::after { position: absolute; bottom: 30px; width: 22px; height: 9px; border-radius: 100% 0 100% 0; content: ''; background: #6b9f88; }
@@ -219,6 +220,8 @@ button:focus-visible { outline: 2px solid #f1d99f; outline-offset: 4px; }
 
 @keyframes envelope-float { 0%, 100% { transform: translateY(0) rotate(-.5deg); } 50% { transform: translateY(-7px) rotate(.6deg); } }
 @keyframes firefly-blink { 0%, 100% { opacity: .32; } 52% { opacity: .95; } }
+@keyframes firefly-drift { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(4px, -6px); } }
+@keyframes puzzle-next-glow { 0%, 100% { box-shadow: 0 0 0 rgba(250, 221, 160, 0); } 50% { box-shadow: 0 0 17px rgba(250, 221, 160, .62); } }
 @keyframes seed-glow { from { opacity: .66; filter: brightness(.9); } to { opacity: 1; filter: brightness(1.2); } }
 @keyframes scene-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes letter-in { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
