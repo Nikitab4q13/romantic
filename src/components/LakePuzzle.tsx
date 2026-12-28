@@ -5,13 +5,13 @@ import { content } from '../data/content';
 type PuzzleContent = typeof content.interactivePuzzle;
 type Props = { text: PuzzleContent; continueLabel: string; onComplete: () => void };
 const stars = [
-  { id: 'bowl-left-top', x: 25, y: 37, size: 17 },
-  { id: 'bowl-left-bottom', x: 35, y: 57, size: 17 },
-  { id: 'bowl-right-bottom', x: 51, y: 51, size: 18 },
-  { id: 'bowl-right-top', x: 42, y: 32, size: 16 },
-  { id: 'handle-near', x: 65, y: 59, size: 16 },
-  { id: 'handle-middle', x: 78, y: 49, size: 17 },
-  { id: 'handle-end', x: 91, y: 55, size: 18 },
+  { id: 'handle-end', x: 12, y: 18, size: 18 },
+  { id: 'handle-middle', x: 31, y: 22, size: 17 },
+  { id: 'handle-near', x: 43, y: 43, size: 16 },
+  { id: 'bowl-left-top', x: 57, y: 58, size: 17 },
+  { id: 'bowl-right-top', x: 88, y: 68, size: 18 },
+  { id: 'bowl-right-bottom', x: 80, y: 91, size: 17 },
+  { id: 'bowl-left-bottom', x: 54, y: 80, size: 17 },
   { id: 'decoy-a', x: 16, y: 22, size: 13 },
   { id: 'decoy-b', x: 58, y: 25, size: 12 },
   { id: 'decoy-c', x: 69, y: 76, size: 14 },
