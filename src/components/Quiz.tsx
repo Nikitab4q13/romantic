@@ -12,7 +12,6 @@ export type QuizQuestion = {
 type Props = {
   questions: readonly QuizQuestion[];
   nextLabel: string;
-  promptLabel: string;
   wrongLabel: string;
   needHintLabel: string;
   encouragement: string;
@@ -21,7 +20,7 @@ type Props = {
   onAnswer?: (index: number) => void;
 };
 
-export default function Quiz({ questions, nextLabel, promptLabel, wrongLabel, needHintLabel, encouragement, counterLabel, onComplete, onAnswer }: Props) {
+export default function Quiz({ questions, nextLabel, wrongLabel, needHintLabel, encouragement, counterLabel, onComplete, onAnswer }: Props) {
   const [step, setStep] = useState(0);
   const [answer, setAnswer] = useState<number | null>(null);
   const [showHint, setShowHint] = useState(false);
@@ -50,7 +49,6 @@ export default function Quiz({ questions, nextLabel, promptLabel, wrongLabel, ne
     </div>
     <p className="question-count">{counterLabel.replace('{current}', String(step + 1)).replace('{total}', String(questions.length))}</p>
     <h3>{current.prompt}</h3>
-    <p className="quiz-prompt">{promptLabel}</p>
     <div className="answer-list">
       {current.options.map((option, index) => <button key={option} className={`answer-button${answer === index ? (correct ? ' answer-button--right' : ' answer-button--gentle') : ''}`} onClick={() => choose(index)}>
         <span className="answer-glyph">{answer === index && correct ? <Check size={17} /> : <span>{String.fromCharCode(65 + index)}</span>}</span>
