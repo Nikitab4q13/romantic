@@ -104,24 +104,28 @@ function LakeArt() {
 
 function CastleArt() {
   return <>
-    <path d="M0 584q218-80 423-11t376 4q216-91 401 8v215H0Z" fill="#16253d" />
-    <path d="M0 686q172-59 340-12t369-5q273-73 491 6v121H0Z" fill="#0d1e2d" />
-    <path d="M468 624V363h48v-83h68v83h45V324h76v39h51v261Zm-75 0V451h75v173Zm363 0V451h72v173Z" fill="#263247" stroke="#72839a" strokeOpacity=".38" strokeWidth="3" />
-    <path d="m501 363 49-91 50 91Zm100 0 42-71 43 71Zm232 88 34-66 37 66Zm-420 0 36-72 38 72Z" fill="#33425a" stroke="#8391a4" strokeOpacity=".32" strokeWidth="3" />
-    <path d="M589 624v-91q0-43 50-43t50 43v91Z" fill="#111c2c" stroke="#c6a76c" strokeOpacity=".65" strokeWidth="4" />
-    <g fill="#f5d894" opacity=".8">
-      <path d="M531 402h22v46h-22z" /><path d="M638 402h22v46h-22z" /><path d="M716 410h20v42h-20z" /><path d="M439 488h18v34h-18z" /><path d="M833 488h18v34h-18z" />
+    <path d="M0 590q210-75 410-15 177 53 372-8 225-70 418 14v219H0Z" fill="#16253d" />
+    <path d="M0 696q195-52 380-8 211 50 411-8 222-62 409 9v111H0Z" fill="#0d1e2d" />
+    <path d="M270 720V470h150v250Zm510 0V470h150v250Z" fill="#263247" stroke="#72839a" strokeOpacity=".42" strokeWidth="4" />
+    <path d="M390 720V390h420v330Z" fill="#2b384e" stroke="#8391a4" strokeOpacity=".48" strokeWidth="4" />
+    <path d="M350 470 345 400h75v70Zm510 0v-70h75l-5 70Z" fill="#263247" stroke="#72839a" strokeOpacity=".42" strokeWidth="4" />
+    <path d="M375 400 382 330h58v70Zm450 0-7-70h-58v70Z" fill="#33425a" stroke="#8391a4" strokeOpacity=".46" strokeWidth="4" />
+    <path d="M390 390 600 270 810 390Z" fill="#33425a" stroke="#a2afbf" strokeOpacity=".5" strokeWidth="5" />
+    <path d="M565 720v-98q0-61 35-61t35 61v98Z" fill="#111c2c" stroke="#c6a76c" strokeWidth="5" />
+    <g fill="#f2d594" opacity=".82">
+      <path d="M318 520h54v78h-54zM828 520h54v78h-54z" />
+      <path d="M474 445h42v70h-42zM684 445h42v70h-42z" />
+      <path d="M579 345h42v70h-42z" />
     </g>
-    <g fill="#152234" stroke="#d5b776" strokeOpacity=".65" strokeWidth="2">
-      <path d="M536 433q8-15 16 0v15h-16Zm108 0q8-15 16 0v15h-16Zm80 0q8-14 16 0v16h-16Zm-291 67q7-11 14 0v22h-14Zm392 0q7-11 14 0v22h-14Z" />
+    <g fill="#152234" stroke="#d5b776" strokeWidth="3">
+      <path d="M330 570q15-24 30 0v28h-30Zm510 0q15-24 30 0v28h-30Z" />
+      <path d="M480 490q15-24 30 0v25h-30Zm198 0q15-24 30 0v25h-30Zm-92-118q14-22 28 0v43h-28Z" />
     </g>
-    <path d="M582 800q15-107 60-172 44 66 64 172Z" fill="#a78365" opacity=".48" />
-    <path d="M0 748q249-72 476-16 102 26 205 0 232-60 519 17v51H0Z" fill="#0a1826" />
+    <path d="M0 754q249-72 476-16 102 26 205 0 232-60 519 17v51H0Z" fill="#0a1826" />
     <g fill="#a1e2c6" opacity=".8"><circle cx="354" cy="726" r="3" /><circle cx="870" cy="737" r="4" /><circle cx="302" cy="702" r="2" /><circle cx="925" cy="690" r="2" /></g>
     <Fireflies />
   </>;
 }
-
 export default function SceneArtwork({ scene }: { scene: SceneKind }) {
   const isGarden = scene === 'garden';
   const isLake = scene === 'lake';
