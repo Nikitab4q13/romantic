@@ -25,8 +25,8 @@ function ChapterTrail({ scene }: { scene: QuestScene }) {
 function IntroScene({ letterOpen, setLetterOpen, onBegin }: { letterOpen: boolean; setLetterOpen: (open: boolean) => void; onBegin: () => void }) {
   return <main className="intro-screen">
     <div className="intro-brand"><MoonStar size={18} /><span>{content.ui.chapter}</span></div>
-    <div className="intro-copy"><p className="eyebrow">{content.ui.introEyebrow}</p><h1>{content.ui.introTitle}</h1><p>{content.ui.introDescription}</p></div>
-    <Envelope name={content.ui.introTitle.replace('Для ', '')} onOpen={() => setLetterOpen(true)} openLabel={content.ui.openingHint} opened={letterOpen} />
+    <div className="intro-copy"><p className="eyebrow">{content.ui.introEyebrow}</p><p>{content.ui.introDescription}</p></div>
+    <Envelope name={content.ui.envelopeName} onOpen={() => setLetterOpen(true)} openLabel={content.ui.openingHint} opened={letterOpen} />
     <div className="intro-bottom"><span className="tiny-star">✦</span><span>{content.ui.createdBy}</span><span className="tiny-star">✦</span></div>
     {letterOpen && <div className="letter-layer"><Letter letter={content.introLetter} onClose={() => setLetterOpen(false)} closeLabel={content.ui.close} continueLabel={content.ui.continue} onContinue={onBegin} /></div>}
   </main>;
